@@ -29,9 +29,21 @@ type Project = {
 
 const projects: Project[] = [
   {
+    id: "inverse-perspective-mapping",
+    title: "Inverse Perspective Mapping",
+    description: "Combines camera, IMU, GPS, and LiDAR data to map a scene into a consistent perspective-aware view.",
+    github: "https://github.com/parthnikam/inverse-perspective-mapping",
+  },
+  {
+    id: "4d-gaussian-splatting",
+    title: "4D Real-Time Gaussian Splatting",
+    description: "Builds a real-time Gaussian-splatting pipeline for dynamic scenes captured by multiple cameras.",
+    github: "https://github.com/parthnikam/4D-Real-Time-Gaussian-Splatting",
+  },
+  {
     id: "llm-stuff",
     title: "LLM stuff",
-    description: "foundations of llms that I've been learning and building from scratch.",
+    description: "Notes and experiments for understanding and building large language model foundations from scratch.",
     github: "https://github.com/parthnikam/language-models-stuff",
     demo: "https://github.com/parthnikam/language-models-stuff",
   },
@@ -76,6 +88,38 @@ const projects: Project[] = [
     description: "Came first at a high-school hackathon. Built an AI study planner and flash-cards generator. The fine tuned llm remembered your mistakes and build your profile based on those mistakes, but I guess we were a little ahead of the current (2026) memory and RAG train.",
     github: "https://github.com/ParthNikam/oakhackfest_2024",
     demo: "",
+  },
+  {
+    id: "tech4bharat",
+    title: "Tech4Bharat",
+    description: "A voice-first, agentic job platform that helps rural workers find verified local work without complex forms.",
+    github: "https://github.com/parthnikam/tech4bharat-hackathon",
+  },
+  {
+    id: "sih-2026",
+    title: "SIH 2026",
+    description: "A Smart India Hackathon 2026 project exploring a practical, full-stack solution for the submitted problem statement.",
+    github: "https://github.com/parthnikam/SIH-2026",
+    demo: "https://sih-2026-red-rho.vercel.app",
+  },
+  {
+    id: "reely",
+    title: "Reely",
+    description: "Reimagines short-form reel consumption as a more deliberate experience for reducing brainrot.",
+    github: "https://github.com/parthnikam/Reely",
+  },
+  {
+    id: "bunkit",
+    title: "BunkIt",
+    description: "A college attendance tracker that helps students plan absences while staying safely within attendance limits.",
+    github: "https://github.com/parthnikam/bunkit",
+    demo: "https://bunkit-pink.vercel.app",
+  },
+  {
+    id: "context-for-humans",
+    title: "Context for Humans",
+    description: "A Chrome extension that captures and surfaces useful context to make everyday browsing easier.",
+    github: "https://github.com/parthnikam/Context-For-Humans",
   },
   {
     id: "trym",
