@@ -12,23 +12,39 @@ export default function Sidebar({ className }: { className?: string }) {
     { name: "reading", href: "/reading" },
   ];
 
-  const socials = [
-    { name: "GitHub", href: "https://github.com/ParthNikam" },
-    { name: "LinkedIn", href: "https://linkedin.com/in/parthnikam108" },
-    { name: "X", href: "https://x.com/prthnkm" },
-    { name: "Email", href: "mailto:108parthnikam@gmail.com" },
-    { name: "Substack", href: "https://substack.com/@parthnikam108" },
-  ];
-
   return (
-    <aside className={`flex flex-col gap-4 w-24 lg:w-32 min-w-[5.5rem] shrink-0 px-1 ${className || ''}`}>
-      <nav className="space-y-2">
+    <>
+      <header className="sticky top-0 z-10 -mx-4 border-b border-border bg-background px-4 py-3 sm:-mx-6 sm:px-6 lg:hidden">
+        <nav aria-label="Main navigation" className="flex items-center justify-between gap-4">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-sm transition-colors ${
+                  isActive
+                    ? "font-semibold text-foreground"
+                    : "font-normal text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {item.name}
+              </Link>
+            );
+          })}
+        </nav>
+      </header>
+
+      <aside className={`hidden w-24 min-w-[5.5rem] shrink-0 flex-col px-1 lg:flex lg:w-32 ${className || ''}`}>
+      <nav aria-label="Main navigation" className="space-y-2">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive ? "page" : undefined}
               className={`block text-sm transition-all ${
                 isActive
                   ? "font-semibold text-foreground"
@@ -40,23 +56,7 @@ export default function Sidebar({ className }: { className?: string }) {
           );
         })}
       </nav>
-
-      <div className="mt-6">
-        <p className="mb-2 text-[11px] uppercase tracking-[0.35em] text-muted-foreground">Socials</p>
-        <div className="flex flex-col gap-1">
-          {socials.map((social) => (
-            <a
-              key={social.name}
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-sm font-semibold text-foreground hover:text-muted-foreground transition-colors"
-            >
-              {social.name}
-            </a>
-          ))}
-        </div>
-      </div>
-    </aside>
+      </aside>
+    </>
   );
 }
